@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
+using System;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -10,23 +10,17 @@ public class PlayerMovement : MonoBehaviour
     private List<Vector3> path;
     private int currentWaypoint;
 
+    public event Action MovementCompleted;
+
     private void Update()
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame)
-        {
-            Vector2 mousePosition = Mouse.current.position.ReadValue();
-            Vector2 targetPosition =
-                Camera.main.ScreenToWorldPoint(mousePosition);
-
-            path = dungeonGridView.FindWorldPath(
-                transform.position,
-                targetPosition
-            );
-
-            currentWaypoint = 0;
-        }
-
         MoveAlongPath();
+    }
+
+    public void MoveTo(Vector2 targetPosition)
+    {
+        path = dungeonGridView.FindWorldPath(transform.position, targetPosition);
+        currentWaypoint = 0;
     }
 
     private void MoveAlongPath()
@@ -42,12 +36,16 @@ public class PlayerMovement : MonoBehaviour
             moveSpeed * Time.deltaTime
         );
 
-        if (Vector3.Distance(
-            transform.position,
-            path[currentWaypoint]) < 0.01f)
+        if (Vector3.Distance(transform.position, path[currentWaypoint]) < 0.01f)
         {
             transform.position = path[currentWaypoint];
             currentWaypoint++;
+
+            if (currentWaypoint >= path.Count)
+            {
+                path = null;
+                MovementCompleted?.Invoke();
+            }
         }
     }
 }

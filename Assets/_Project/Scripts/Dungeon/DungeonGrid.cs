@@ -45,13 +45,25 @@ public class DungeonGrid
         }
     }
 
+    public void SetCellOccupied(Vector2Int position, bool isOccupied)
+    {
+        GridCell cell = GetCell(position);
+
+        if (cell != null)
+        {
+            cell.IsOccupied = isOccupied;
+        }
+    }
+
     public bool CanMoveTo(Vector2Int position)
     {
         GridCell cell = GetCell(position);
 
-        return cell != null && cell.IsWalkable;
+        return cell != null &&
+               cell.IsWalkable &&
+               !cell.IsOccupied;
     }
-    
+
     public bool HasLineOfSight(Vector2Int start, Vector2Int end)
     {
         int x = start.x;
