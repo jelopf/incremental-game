@@ -4,19 +4,17 @@ using UnityEngine;
 public class DungeonGridView : MonoBehaviour
 {
     [SerializeField] private GameObject cellPrefab;
-    [SerializeField] private int gridWidth = 10;
-    [SerializeField] private int gridHeight = 10;
 
     private DungeonGrid grid;
     private Pathfinding pathfinding;
 
-    private void Awake()
+    public void Initialize(DungeonLevelConfig config)
     {
-        grid = new DungeonGrid(gridWidth, gridHeight);
+        grid = new DungeonGrid(config.Width, config.Height);
 
-        for (int y = 0; y < 7; y++)
+        foreach (Vector2Int blockedCell in config.BlockedCells)
         {
-            grid.SetCellWalkable(new Vector2Int(4, y), false);
+            grid.SetCellWalkable(blockedCell, false);
         }
 
         pathfinding = new Pathfinding(grid);
@@ -26,9 +24,9 @@ public class DungeonGridView : MonoBehaviour
 
     private void CreateGridView()
     {
-        for (int x = 0; x < gridWidth; x++)
+        for (int x = 0; x < grid.Width; x++)
         {
-            for (int y = 0; y < gridHeight; y++)
+            for (int y = 0; y < grid.Height; y++)
             {
                 GridCell cell = grid.GetCell(new Vector2Int(x, y));
 
@@ -58,11 +56,11 @@ public class DungeonGridView : MonoBehaviour
     public Vector2Int WorldToCell(Vector2 worldPosition)
     {
         int x = Mathf.RoundToInt(
-            worldPosition.x + (gridWidth - 1) / 2f
+            worldPosition.x + (grid.Width - 1) / 2f
         );
 
         int y = Mathf.RoundToInt(
-            worldPosition.y + (gridHeight - 1) / 2f
+            worldPosition.y + (grid.Height - 1) / 2f
         );
 
         return new Vector2Int(x, y);
@@ -70,8 +68,8 @@ public class DungeonGridView : MonoBehaviour
 
     public Vector3 CellToWorld(Vector2Int cellPosition)
     {
-        float x = cellPosition.x - (gridWidth - 1) / 2f;
-        float y = cellPosition.y - (gridHeight - 1) / 2f;
+        float x = cellPosition.x - (grid.Width - 1) / 2f;
+        float y = cellPosition.y - (grid.Height - 1) / 2f;
 
         return new Vector3(x, y, 0);
     }

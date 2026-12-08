@@ -723,8 +723,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DungeonGridView
   cellPrefab: {fileID: 4522924049868005630, guid: f681241cb53b3074a9c629a8cff20f19, type: 3}
-  gridWidth: 10
-  gridHeight: 10
 --- !u!114 &1907186215
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -738,11 +736,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DungeonLevelController
   dungeonGridView: {fileID: 1907186214}
-  pilePrefabs:
-  - {fileID: 8520121582892697889, guid: 7742520ada2a98545a16dcd55c5ac92a, type: 3}
-  - {fileID: 5737606237063854507, guid: 5435c0f8ad4f46646b1548611a5a869a, type: 3}
-  - {fileID: 1365967240292759396, guid: a83304e62bf9a6348b92143ab3baf9e6, type: 3}
   cleaningSystem: {fileID: 1030491112}
+  levelConfig: {fileID: 11400000, guid: 7609778fba0088b40b45f07fd5de59fe, type: 2}
+  playerMovement: {fileID: 1030491108}
 --- !u!1001 &4361794859568240488
 PrefabInstance:
   m_ObjectHideFlags: 0
