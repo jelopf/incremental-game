@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System;
 
 public class DungeonLevelController : MonoBehaviour
 {
@@ -8,6 +9,10 @@ public class DungeonLevelController : MonoBehaviour
     [SerializeField] private CleaningSystem cleaningSystem;
 
     private List<Pile> spawnedPiles = new List<Pile>();
+    private bool isLevelCleared;
+
+    public int RemainingPiles => spawnedPiles.Count;
+    public event Action LevelCleared;
 
     private void Start()
     {
@@ -56,5 +61,11 @@ public class DungeonLevelController : MonoBehaviour
         dungeonGridView.SetCellOccupied(pile.GridPosition, false);
 
         Destroy(pile.gameObject);
+
+        if (RemainingPiles == 0 && !isLevelCleared)
+        {
+            isLevelCleared = true;
+            LevelCleared?.Invoke();
+        }
     }
 }

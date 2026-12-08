@@ -357,6 +357,8 @@ GameObject:
   - component: {fileID: 1030491109}
   - component: {fileID: 1030491108}
   - component: {fileID: 1030491111}
+  - component: {fileID: 1030491113}
+  - component: {fileID: 1030491112}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -466,6 +468,34 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInputController
   playerMovement: {fileID: 1030491108}
   dungeonGridView: {fileID: 1907186214}
+  pileInteractionController: {fileID: 1030491113}
+--- !u!114 &1030491112
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1030491107}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc01f46610b41c945b4bcf03dc3c059a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CleaningSystem
+--- !u!114 &1030491113
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1030491107}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: efc17adb67bfbe34b805191479e43189, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PileInteractionController
+  playerMovement: {fileID: 1030491108}
+  dungeonGridView: {fileID: 1907186214}
+  cleaningSystem: {fileID: 1030491112}
 --- !u!1 &1295719984
 GameObject:
   m_ObjectHideFlags: 0
@@ -712,6 +742,7 @@ MonoBehaviour:
   - {fileID: 8520121582892697889, guid: 7742520ada2a98545a16dcd55c5ac92a, type: 3}
   - {fileID: 5737606237063854507, guid: 5435c0f8ad4f46646b1548611a5a869a, type: 3}
   - {fileID: 1365967240292759396, guid: a83304e62bf9a6348b92143ab3baf9e6, type: 3}
+  cleaningSystem: {fileID: 1030491112}
 --- !u!1001 &4361794859568240488
 PrefabInstance:
   m_ObjectHideFlags: 0
