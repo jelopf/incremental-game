@@ -10,7 +10,7 @@ public class DungeonGridView : MonoBehaviour
     private DungeonGrid grid;
     private Pathfinding pathfinding;
 
-    private void Start()
+    private void Awake()
     {
         grid = new DungeonGrid(gridWidth, gridHeight);
 
@@ -114,5 +114,75 @@ public class DungeonGridView : MonoBehaviour
         }
 
         return worldPath;
+    }
+
+    public bool CanPlacePile(Vector2Int cellPosition)
+    {
+        return grid.CanMoveTo(cellPosition);
+    }
+
+    public bool CanMoveTo(Vector2 worldPosition)
+    {
+        Vector2Int cellPosition = WorldToCell(worldPosition);
+        return grid.CanMoveTo(cellPosition);
+    }
+
+    public void SetCellOccupied(Vector2Int cellPosition, bool isOccupied)
+    {
+        grid.SetCellOccupied(cellPosition, isOccupied);
+    }
+
+    public bool TryGetNearestFreeCell(
+        Vector2Int pilePosition,
+        Vector2 playerWorldPosition,
+        out Vector3 targetPosition)
+    {
+        Vector2Int[] directions =
+        {
+            Vector2Int.up,
+            Vector2Int.down,
+            Vector2Int.left,
+            Vector2Int.right,
+            new Vector2Int(1, 1),
+            new Vector2Int(1, -1),
+            new Vector2Int(-1, 1),
+            new Vector2Int(-1, -1)
+        };
+
+        targetPosition = Vector3.zero;
+
+        Vector2Int playerCell = WorldToCell(playerWorldPosition);
+
+        float shortestDistance = float.MaxValue;
+        bool found = false;
+
+        foreach (Vector2Int direction in directions)
+        {
+            Vector2Int neighbor = pilePosition + direction;
+
+            if (!grid.CanMoveTo(neighbor))
+            {
+                continue;
+            }
+
+            List<Vector2Int> path = pathfinding.FindPath(playerCell, neighbor);
+
+            if (path == null)
+            {
+                continue;
+            }
+
+            Vector3 worldPosition = CellToWorld(neighbor);
+            float distance = Vector2.Distance(playerWorldPosition, worldPosition);
+
+            if (distance < shortestDistance)
+            {
+                shortestDistance = distance;
+                targetPosition = worldPosition;
+                found = true;
+            }
+        }
+
+        return found;
     }
 }
