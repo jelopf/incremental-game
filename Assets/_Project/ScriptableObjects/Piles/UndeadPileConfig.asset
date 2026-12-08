@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e1387355c2740744bb52d71044c8b376, type: 3}
   m_Name: UndeadPileConfig
   m_EditorClassIdentifier: Assembly-CSharp::PileConfig
-  type: 0
+  type: 2
   cleaningDuration: 4
   reward: 100
   sprite: {fileID: 0}

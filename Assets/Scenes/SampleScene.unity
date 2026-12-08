@@ -356,6 +356,7 @@ GameObject:
   - component: {fileID: 1030491110}
   - component: {fileID: 1030491109}
   - component: {fileID: 1030491108}
+  - component: {fileID: 1030491111}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -451,6 +452,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1030491111
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1030491107}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85f219162641f474da4b9a4262d03fb3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerInputController
+  playerMovement: {fileID: 1030491108}
+  dungeonGridView: {fileID: 1907186214}
 --- !u!1 &1295719984
 GameObject:
   m_ObjectHideFlags: 0
@@ -642,6 +657,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1907186213}
   - component: {fileID: 1907186214}
+  - component: {fileID: 1907186215}
   m_Layer: 0
   m_Name: Dungeon
   m_TagString: Untagged
@@ -679,6 +695,23 @@ MonoBehaviour:
   cellPrefab: {fileID: 4522924049868005630, guid: f681241cb53b3074a9c629a8cff20f19, type: 3}
   gridWidth: 10
   gridHeight: 10
+--- !u!114 &1907186215
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1907186211}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 38a920e6d462fcf42a2010a48435ead4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DungeonLevelController
+  dungeonGridView: {fileID: 1907186214}
+  pilePrefabs:
+  - {fileID: 8520121582892697889, guid: 7742520ada2a98545a16dcd55c5ac92a, type: 3}
+  - {fileID: 5737606237063854507, guid: 5435c0f8ad4f46646b1548611a5a869a, type: 3}
+  - {fileID: 1365967240292759396, guid: a83304e62bf9a6348b92143ab3baf9e6, type: 3}
 --- !u!1001 &4361794859568240488
 PrefabInstance:
   m_ObjectHideFlags: 0
