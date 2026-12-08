@@ -5,6 +5,7 @@ public class DungeonLevelController : MonoBehaviour
 {
     [SerializeField] private DungeonGridView dungeonGridView;
     [SerializeField] private Pile[] pilePrefabs;
+    [SerializeField] private CleaningSystem cleaningSystem;
 
     private List<Pile> spawnedPiles = new List<Pile>();
 
@@ -24,7 +25,6 @@ public class DungeonLevelController : MonoBehaviour
     {
         if (!dungeonGridView.CanPlacePile(cellPosition))
         {
-            Debug.LogWarning("Нельзя разместить кучку в клетке: " + cellPosition);
             return;
         }
 
@@ -37,5 +37,24 @@ public class DungeonLevelController : MonoBehaviour
         spawnedPiles.Add(pile);
 
         dungeonGridView.SetCellOccupied(cellPosition, true);
+    }
+
+    private void OnEnable()
+    {
+        cleaningSystem.CleaningCompleted += OnCleaningCompleted;
+    }
+
+    private void OnDisable()
+    {
+        cleaningSystem.CleaningCompleted -= OnCleaningCompleted;
+    }
+
+    private void OnCleaningCompleted(Pile pile)
+    {
+        spawnedPiles.Remove(pile);
+
+        dungeonGridView.SetCellOccupied(pile.GridPosition, false);
+
+        Destroy(pile.gameObject);
     }
 }

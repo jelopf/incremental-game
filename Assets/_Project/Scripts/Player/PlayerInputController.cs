@@ -5,6 +5,7 @@ public class PlayerInputController : MonoBehaviour
 {
     [SerializeField] private PlayerMovement playerMovement;
     [SerializeField] private DungeonGridView dungeonGridView;
+    [SerializeField] private PileInteractionController pileInteractionController;
 
     private void Update()
     {
@@ -21,31 +22,26 @@ public class PlayerInputController : MonoBehaviour
 
         Collider2D hit = Physics2D.OverlapPoint(worldPosition);
 
+        if (pileInteractionController.IsCleaning)
+        {
+            return;
+        }
+
         if (hit != null)
         {
             Pile pile = hit.GetComponentInParent<Pile>();
 
             if (pile != null)
             {
-                MoveToPile(pile);
+                pileInteractionController.InteractWithPile(pile);
                 return;
             }
         }
 
         if (dungeonGridView.CanMoveTo(worldPosition))
         {
+            pileInteractionController.ClearCurrentPile();
             playerMovement.MoveTo(worldPosition);
-        }
-    }
-
-    private void MoveToPile(Pile pile)
-    {
-        if (dungeonGridView.TryGetNearestFreeCell(
-            pile.GridPosition,
-            playerMovement.transform.position,
-            out Vector3 targetPosition))
-        {
-            playerMovement.MoveTo(targetPosition);
         }
     }
 }

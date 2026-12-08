@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using System;
 
 public class PlayerMovement : MonoBehaviour
 {
@@ -8,6 +9,8 @@ public class PlayerMovement : MonoBehaviour
 
     private List<Vector3> path;
     private int currentWaypoint;
+
+    public event Action MovementCompleted;
 
     private void Update()
     {
@@ -33,12 +36,16 @@ public class PlayerMovement : MonoBehaviour
             moveSpeed * Time.deltaTime
         );
 
-        if (Vector3.Distance(
-            transform.position,
-            path[currentWaypoint]) < 0.01f)
+        if (Vector3.Distance(transform.position, path[currentWaypoint]) < 0.01f)
         {
             transform.position = path[currentWaypoint];
             currentWaypoint++;
+
+            if (currentWaypoint >= path.Count)
+            {
+                path = null;
+                MovementCompleted?.Invoke();
+            }
         }
     }
 }
