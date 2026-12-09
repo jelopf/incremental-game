@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using System;
 
 public class GameSession : MonoBehaviour
 {
@@ -8,6 +9,9 @@ public class GameSession : MonoBehaviour
         new List<DungeonLevelConfig>();
 
     public RunState CurrentRun { get; private set; }
+    public event Action<RunResult> RunCompleted;
+
+    private bool isRunCompleted;
 
     private int currentLevelIndex;
 
@@ -46,6 +50,7 @@ public class GameSession : MonoBehaviour
         }
 
         CurrentRun = new RunState();
+        isRunCompleted = false;
         currentLevelIndex = 0;
 
         LoadCurrentLevel();
@@ -72,8 +77,32 @@ public class GameSession : MonoBehaviour
         }
         else
         {
-            Debug.Log("Все три уровня пройдены! Забег завершён.");
+            CompleteRun();
         }
+    }
+
+    private void CompleteRun()
+    {
+        if (isRunCompleted)
+        {
+            return;
+        }
+
+        isRunCompleted = true;
+        
+        RunResult result = new RunResult(CurrentRun);
+
+        Debug.Log("Все три уровня пройдены! Забег завершён.");
+
+        Debug.Log(
+            $"Уровни: {result.CompletedLevels} | " +
+            $"Валюта: {result.EarnedCurrency} | " +
+            $"Время: {result.ElapsedTime:F1} сек. | " +
+            $"Убрано кучек: {result.CleanedPiles} | " +
+            $"Собрано предметов: {result.CollectedItems}"
+        );
+
+        RunCompleted?.Invoke(result);
     }
 
     public void AddRunCurrency(int amount)
