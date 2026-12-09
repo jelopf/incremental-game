@@ -380,6 +380,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8ff9fdc71c71279419a118ab3a961df1, type: 2}
   - {fileID: 11400000, guid: fc1b26c40595eb4488a98abf77dd61f7, type: 2}
   lootConfig: {fileID: 11400000, guid: 90f58532186487f4f8627bb105087867, type: 2}
+  testBuff: {fileID: 11400000, guid: d5199000803796a4d82049fae2aab497, type: 2}
+  testDebuff: {fileID: 11400000, guid: 6f8ed9aed9527d141956ffbed31ee86f, type: 2}
 --- !u!4 &639916254
 Transform:
   m_ObjectHideFlags: 0
@@ -957,6 +959,14 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 984206614955029980, guid: 36a560dc5cd167f4ca0e19bd5f74195d, type: 3}
+      propertyPath: gameSession
+      value: 
+      objectReference: {fileID: 639916253}
+    - target: {fileID: 984206614955029980, guid: 36a560dc5cd167f4ca0e19bd5f74195d, type: 3}
+      propertyPath: levelController
+      value: 
+      objectReference: {fileID: 1907186215}
     - target: {fileID: 1426581553425850077, guid: 36a560dc5cd167f4ca0e19bd5f74195d, type: 3}
       propertyPath: gameSession
       value: 
@@ -1009,6 +1019,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -16
       objectReference: {fileID: 0}
+    - target: {fileID: 2097628026263695405, guid: 36a560dc5cd167f4ca0e19bd5f74195d, type: 3}
+      propertyPath: gameSession
+      value: 
+      objectReference: {fileID: 639916253}
     - target: {fileID: 2129300431080316654, guid: 36a560dc5cd167f4ca0e19bd5f74195d, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1051,7 +1065,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2221579508164123869, guid: 36a560dc5cd167f4ca0e19bd5f74195d, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -625
+      value: -273
       objectReference: {fileID: 0}
     - target: {fileID: 2451646067944812222, guid: 36a560dc5cd167f4ca0e19bd5f74195d, type: 3}
       propertyPath: m_AnchorMax.y
@@ -1647,6 +1661,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7582094225104909013, guid: 36a560dc5cd167f4ca0e19bd5f74195d, type: 3}
       propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7582094225104909013, guid: 36a560dc5cd167f4ca0e19bd5f74195d, type: 3}
+      propertyPath: m_AnchoredPosition.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7668179675373190301, guid: 36a560dc5cd167f4ca0e19bd5f74195d, type: 3}

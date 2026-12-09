@@ -1,6 +1,5 @@
-using UnityEngine;
-
-public class EffectType
+public enum EffectType
 {
-    
+    Buff,
+    Debuff
 }

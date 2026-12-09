@@ -8,6 +8,14 @@ public class GameSession : MonoBehaviour
     [SerializeField] private List<DungeonLevelConfig> levelConfigs =
         new List<DungeonLevelConfig>();
     [SerializeField] private LootConfig lootConfig;
+    [SerializeField] private EffectConfig testBuff;
+    [SerializeField] private EffectConfig testDebuff;
+
+    private EffectSystem effectSystem = new EffectSystem();
+
+    public event Action<ActiveEffect> EffectAdded;
+
+    public event Action EffectsCleared;
 
     public RunState CurrentRun { get; private set; }
     public event Action<RunResult> RunCompleted;
@@ -56,6 +64,9 @@ public class GameSession : MonoBehaviour
         }
 
         CurrentRun = new RunState();
+        effectSystem.ClearEffects();
+        EffectsCleared?.Invoke();
+        dungeonLevelController.InitializeEffects(effectSystem);
         isRunCompleted = false;
         currentLevelIndex = 0;
 
@@ -162,6 +173,11 @@ public class GameSession : MonoBehaviour
         if (rewardType == LootRewardType.Buff)
         {
             CurrentRun.Statistics.ReceivedBuffs++;
+            AddEffect(testBuff);
+        }
+        else if (rewardType == LootRewardType.Debuff)
+        {
+            AddEffect(testDebuff);
         }
 
         LootGenerated?.Invoke(rewardType);
@@ -183,5 +199,16 @@ public class GameSession : MonoBehaviour
         }
 
         Debug.Log($"Выпала награда: {rewardType}");
+    }
+
+    private void AddEffect(EffectConfig config)
+    {
+        ActiveEffect effect = effectSystem.AddEffect(config);
+
+        if (effect != null)
+        {
+            EffectAdded?.Invoke(effect);
+            Debug.Log($"Получен эффект: {config.EffectName} x{effect.StackCount}");
+        }
     }
 }

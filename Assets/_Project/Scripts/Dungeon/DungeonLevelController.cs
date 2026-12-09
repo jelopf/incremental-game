@@ -13,8 +13,22 @@ public class DungeonLevelController : MonoBehaviour
     private bool isLevelCleared;
 
     public int RemainingPiles => spawnedPiles.Count;
+
+    public int TotalPiles { get; private set; }
+
+    public int CleanedPiles => TotalPiles - RemainingPiles;
+
+    public float CleaningProgress =>
+        TotalPiles > 0
+            ? (float)CleanedPiles / TotalPiles * 100f
+            : 0f;
     public event Action LevelCleared;
     public event Action<Pile> PileCleaned;
+
+    public void InitializeEffects(EffectSystem system)
+    {
+        cleaningSystem.Initialize(system);
+    }
 
     public void LoadLevel(DungeonLevelConfig config)
     {
@@ -40,6 +54,8 @@ public class DungeonLevelController : MonoBehaviour
         {
             SpawnPile(placement.Prefab, placement.Position);
         }
+
+        TotalPiles = spawnedPiles.Count;
     }
 
     private void SpawnPile(Pile prefab, Vector2Int cellPosition)
@@ -73,7 +89,7 @@ public class DungeonLevelController : MonoBehaviour
     private void OnCleaningCompleted(Pile pile)
     {
         PileCleaned?.Invoke(pile);
-        
+
         spawnedPiles.Remove(pile);
 
         dungeonGridView.SetCellOccupied(pile.GridPosition, false);
