@@ -15,13 +15,19 @@ public class DungeonLevelController : MonoBehaviour
     public int RemainingPiles => spawnedPiles.Count;
     public event Action LevelCleared;
 
-    private void Start()
+    public void LoadLevel(DungeonLevelConfig config)
     {
+        ClearLevel();
+        
+        isLevelCleared = false;
+
+        levelConfig = config;
+
         if (!ValidateLevelConfig())
         {
             return;
         }
-        
+
         dungeonGridView.Initialize(levelConfig);
         SpawnPlayer();
         SpawnPiles();
@@ -164,5 +170,18 @@ public class DungeonLevelController : MonoBehaviour
             position.x < levelConfig.Width &&
             position.y >= 0 &&
             position.y < levelConfig.Height;
+    }
+
+    private void ClearLevel()
+    {
+        foreach (Pile pile in spawnedPiles)
+        {
+            if (pile != null)
+            {
+                Destroy(pile.gameObject);
+            }
+        }
+
+        spawnedPiles.Clear();
     }
 }

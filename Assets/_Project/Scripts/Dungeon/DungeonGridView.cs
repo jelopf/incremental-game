@@ -8,6 +8,9 @@ public class DungeonGridView : MonoBehaviour
     private DungeonGrid grid;
     private Pathfinding pathfinding;
 
+    private readonly List<GameObject> spawnedCellObjects =
+    new List<GameObject>();
+
     public void Initialize(DungeonLevelConfig config)
     {
         grid = new DungeonGrid(config.Width, config.Height);
@@ -24,6 +27,16 @@ public class DungeonGridView : MonoBehaviour
 
     private void CreateGridView()
     {
+        foreach (GameObject cellObject in spawnedCellObjects)
+        {
+            if (cellObject != null)
+            {
+                Destroy(cellObject);
+            }
+        }
+
+        spawnedCellObjects.Clear();
+
         for (int x = 0; x < grid.Width; x++)
         {
             for (int y = 0; y < grid.Height; y++)
@@ -38,6 +51,8 @@ public class DungeonGridView : MonoBehaviour
                     Quaternion.identity,
                     transform
                 );
+
+                spawnedCellObjects.Add(cellObject);
 
                 cellObject.transform.localScale =
                     new Vector3(0.9f, 0.9f, 1f);
