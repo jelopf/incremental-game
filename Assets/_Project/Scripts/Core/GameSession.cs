@@ -7,19 +7,24 @@ public class GameSession : MonoBehaviour
     [SerializeField] private DungeonLevelController dungeonLevelController;
     [SerializeField] private List<DungeonLevelConfig> levelConfigs =
         new List<DungeonLevelConfig>();
+    [SerializeField] private LootConfig lootConfig;
 
     public RunState CurrentRun { get; private set; }
     public event Action<RunResult> RunCompleted;
+    public event Action<LootRewardType> LootGenerated;
+    public event Action<ItemConfig> ItemGenerated;
 
     private bool isRunCompleted;
 
     private int currentLevelIndex;
+    private LootSystem lootSystem = new LootSystem();
 
     private void OnEnable()
     {
         if (dungeonLevelController != null)
         {
             dungeonLevelController.LevelCleared += OnLevelCleared;
+            dungeonLevelController.PileCleaned += OnPileCleaned;
         }
     }
 
@@ -28,6 +33,7 @@ public class GameSession : MonoBehaviour
         if (dungeonLevelController != null)
         {
             dungeonLevelController.LevelCleared -= OnLevelCleared;
+            dungeonLevelController.PileCleaned -= OnPileCleaned;
         }
     }
 
@@ -89,7 +95,7 @@ public class GameSession : MonoBehaviour
         }
 
         isRunCompleted = true;
-        
+
         RunResult result = new RunResult(CurrentRun);
 
         Debug.Log("Все три уровня пройдены! Забег завершён.");
@@ -99,7 +105,7 @@ public class GameSession : MonoBehaviour
             $"Валюта: {result.EarnedCurrency} | " +
             $"Время: {result.ElapsedTime:F1} сек. | " +
             $"Убрано кучек: {result.CleanedPiles} | " +
-            $"Собрано предметов: {result.CollectedItems}"
+            $"Получено баффов: {result.ReceivedBuffs}"
         );
 
         RunCompleted?.Invoke(result);
@@ -123,5 +129,59 @@ public class GameSession : MonoBehaviour
         }
 
         CurrentRun.ElapsedTime += deltaTime;
+    }
+
+    private void OnPileCleaned(Pile pile)
+    {
+        if (CurrentRun == null)
+        {
+            return;
+        }
+
+        CurrentRun.Statistics.CleanedPiles++;
+
+        AddRunCurrency(pile.Config.Reward);
+
+        GenerateLoot(pile);
+    }
+
+    public void GenerateLoot(Pile pile)
+    {
+        if (pile == null || pile.Type != PileType.Loot)
+        {
+            return;
+        }
+
+        if (CurrentRun == null)
+        {
+            return;
+        }
+
+        LootRewardType rewardType = lootSystem.GenerateRewardType();
+
+        if (rewardType == LootRewardType.Buff)
+        {
+            CurrentRun.Statistics.ReceivedBuffs++;
+        }
+
+        LootGenerated?.Invoke(rewardType);
+
+        if (rewardType == LootRewardType.SellableItem)
+        {
+            ItemConfig item = lootSystem.GenerateItem(lootConfig);
+
+            if (item == null)
+            {
+                Debug.LogWarning("Не удалось выбрать предмет для награды!");
+                return;
+            }
+
+            ItemGenerated?.Invoke(item);
+
+            Debug.Log($"Выпал предмет: {item.ItemName}");
+            return;
+        }
+
+        Debug.Log($"Выпала награда: {rewardType}");
     }
 }

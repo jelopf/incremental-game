@@ -4,7 +4,7 @@ public class RunResult
     public int EarnedCurrency { get; }
     public float ElapsedTime { get; }
     public int CleanedPiles { get; }
-    public int CollectedItems { get; }
+    public int ReceivedBuffs { get; }
 
     public RunResult(RunState runState)
     {
@@ -12,6 +12,6 @@ public class RunResult
         EarnedCurrency = runState.RunCurrency;
         ElapsedTime = runState.ElapsedTime;
         CleanedPiles = runState.Statistics.CleanedPiles;
-        CollectedItems = runState.Statistics.CollectedItems;
+        ReceivedBuffs = runState.Statistics.ReceivedBuffs;
     }
 }

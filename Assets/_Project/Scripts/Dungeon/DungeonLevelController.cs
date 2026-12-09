@@ -14,11 +14,12 @@ public class DungeonLevelController : MonoBehaviour
 
     public int RemainingPiles => spawnedPiles.Count;
     public event Action LevelCleared;
+    public event Action<Pile> PileCleaned;
 
     public void LoadLevel(DungeonLevelConfig config)
     {
         ClearLevel();
-        
+
         isLevelCleared = false;
 
         levelConfig = config;
@@ -71,6 +72,8 @@ public class DungeonLevelController : MonoBehaviour
 
     private void OnCleaningCompleted(Pile pile)
     {
+        PileCleaned?.Invoke(pile);
+        
         spawnedPiles.Remove(pile);
 
         dungeonGridView.SetCellOccupied(pile.GridPosition, false);
