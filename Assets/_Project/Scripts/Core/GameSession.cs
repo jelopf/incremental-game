@@ -26,6 +26,7 @@ public class GameSession : MonoBehaviour
 
     private int currentLevelIndex;
     private LootSystem lootSystem = new LootSystem();
+    private PlayerProfile playerProfile;
 
     private void OnEnable()
     {
@@ -47,6 +48,16 @@ public class GameSession : MonoBehaviour
 
     private void Start()
     {
+        GameRoot gameRoot = FindFirstObjectByType<GameRoot>();
+
+        if (gameRoot == null)
+        {
+            Debug.LogError("GameRoot не найден!");
+            return;
+        }
+
+        playerProfile = gameRoot.Profile;
+
         StartNewRun();
     }
 
@@ -192,9 +203,18 @@ public class GameSession : MonoBehaviour
                 return;
             }
 
-            ItemGenerated?.Invoke(item);
+            bool added = playerProfile.Inventory.TryAddItem(item);
 
-            Debug.Log($"Выпал предмет: {item.ItemName}");
+            if (added)
+            {
+                ItemGenerated?.Invoke(item);
+                Debug.Log($"Предмет добавлен в инвентарь: {item.ItemName}");
+            }
+            else
+            {
+                Debug.Log($"Предмет {item.ItemName} не попал в инвентарь: недостаточно места!");
+            }
+
             return;
         }
 
