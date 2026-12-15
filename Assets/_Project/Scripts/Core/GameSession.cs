@@ -9,8 +9,6 @@ public class GameSession : MonoBehaviour
     [SerializeField] private List<DungeonLevelConfig> levelConfigs =
         new List<DungeonLevelConfig>();
     [SerializeField] private LootConfig lootConfig;
-    [SerializeField] private EffectConfig testBuff;
-    [SerializeField] private EffectConfig testDebuff;
 
     private EffectSystem effectSystem = new EffectSystem();
 
@@ -169,30 +167,16 @@ public class GameSession : MonoBehaviour
 
         GenerateLoot(pile);
     }
-
+    
     public void GenerateLoot(Pile pile)
     {
         if (pile == null || pile.Type != PileType.Loot)
-        {
             return;
-        }
 
         if (CurrentRun == null)
-        {
             return;
-        }
 
         LootRewardType rewardType = lootSystem.GenerateRewardType();
-
-        if (rewardType == LootRewardType.Buff)
-        {
-            CurrentRun.Statistics.ReceivedBuffs++;
-            AddEffect(testBuff);
-        }
-        else if (rewardType == LootRewardType.Debuff)
-        {
-            AddEffect(testDebuff);
-        }
 
         LootGenerated?.Invoke(rewardType);
 
@@ -221,18 +205,65 @@ public class GameSession : MonoBehaviour
             return;
         }
 
-        Debug.Log($"Выпала награда: {rewardType}");
+        EffectConfig effect = lootSystem.GenerateEffect(lootConfig, rewardType);
+
+        if (effect == null)
+        {
+            Debug.LogWarning($"Не удалось выбрать эффект для награды: {rewardType}");
+            return;
+        }
+
+        if (rewardType == LootRewardType.Buff)
+        {
+            CurrentRun.Statistics.ReceivedBuffs++;
+        }
+
+        AddEffect(effect);
     }
 
     private void AddEffect(EffectConfig config)
     {
+        if (config == null)
+            return;
+
+        if (config.Action == EffectAction.RemoveRandomItemWeight &&
+            playerProfile.Inventory.Items.Count == 0)
+        {
+            Debug.Log("Эффект не сработал: инвентарь пуст.");
+            return;
+        }
+
         ActiveEffect effect = effectSystem.AddEffect(config);
 
-        if (effect != null)
+        if (effect == null)
+            return;
+
+        if (config.Action == EffectAction.RemoveRandomItemWeight)
         {
-            EffectAdded?.Invoke(effect);
-            Debug.Log($"Получен эффект: {config.EffectName} x{effect.StackCount}");
+            playerProfile.Inventory.RemoveWeightFromRandomItem();
         }
+
+        if (config.Action == EffectAction.AddRocks)
+        {
+            int addedCount = 0;
+
+            for (int i = 0; i < config.ItemCount; i++)
+            {
+                if (playerProfile.Inventory.TryAddItem(config.Item))
+                {
+                    addedCount++;
+                }
+                else
+                {
+                    break;
+                }
+            }
+
+            Debug.Log($"Добавлено камней: {addedCount} из {config.ItemCount}");
+        }
+
+        EffectAdded?.Invoke(effect);
+        Debug.Log($"Получен эффект: {config.EffectName} x{effect.StackCount}");
     }
 
     public bool TryTransferRunCurrencyToProfile()

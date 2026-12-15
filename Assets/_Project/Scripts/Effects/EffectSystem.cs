@@ -19,6 +19,11 @@ public class EffectSystem
         {
             if (effect.Config == config)
             {
+                if (config.StackingType == EffectStackingType.Unique)
+                {
+                    return effect;
+                }
+
                 effect.AddStack();
                 return effect;
             }
