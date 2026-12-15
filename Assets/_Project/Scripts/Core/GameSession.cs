@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using System;
+using UnityEngine.SceneManagement;
 
 public class GameSession : MonoBehaviour
 {
@@ -23,6 +24,7 @@ public class GameSession : MonoBehaviour
     public event Action<ItemConfig> ItemGenerated;
 
     private bool isRunCompleted;
+    private bool isCurrencyTransferred;
 
     private int currentLevelIndex;
     private LootSystem lootSystem = new LootSystem();
@@ -79,6 +81,7 @@ public class GameSession : MonoBehaviour
         EffectsCleared?.Invoke();
         dungeonLevelController.InitializeEffects(effectSystem);
         isRunCompleted = false;
+        isCurrencyTransferred = false;
         currentLevelIndex = 0;
 
         LoadCurrentLevel();
@@ -230,5 +233,33 @@ public class GameSession : MonoBehaviour
             EffectAdded?.Invoke(effect);
             Debug.Log($"Получен эффект: {config.EffectName} x{effect.StackCount}");
         }
+    }
+
+    public bool TryTransferRunCurrencyToProfile()
+    {
+        if (!isRunCompleted || isCurrencyTransferred ||
+            CurrentRun == null || playerProfile == null)
+        {
+            return false;
+        }
+
+        playerProfile.AddCoins(CurrentRun.RunCurrency);
+        CurrentRun.RunCurrency = 0;
+        isCurrencyTransferred = true;
+
+        Debug.Log($"Валюта перенесена в кошелёк: {playerProfile.Coins}");
+
+        return true;
+    }
+
+    public void ContinueToShop()
+    {
+        if (!TryTransferRunCurrencyToProfile())
+        {
+            Debug.LogWarning("Не удалось перейти в лавку: валюта уже перенесена или забег не завершён.");
+            return;
+        }
+
+        SceneManager.LoadScene("ShopScene");
     }
 }
