@@ -417,6 +417,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5643251218412976345}
   - component: {fileID: 4121269582665221049}
+  - component: {fileID: 2281819398861538964}
   m_Layer: 5
   m_Name: AmuletItem
   m_TagString: Untagged
@@ -471,3 +472,17 @@ MonoBehaviour:
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
+--- !u!114 &2281819398861538964
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8558686222989415426}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6eb5b0698b50f741851634b9beedfe1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ItemNotificationView
+  itemNameText: {fileID: 2694341600488178289}
+  itemIcon: {fileID: 5226239120523851810}

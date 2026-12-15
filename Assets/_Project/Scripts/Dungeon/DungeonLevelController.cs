@@ -5,25 +5,57 @@ using System;
 public class DungeonLevelController : MonoBehaviour
 {
     [SerializeField] private DungeonGridView dungeonGridView;
-    [SerializeField] private Pile[] pilePrefabs;
     [SerializeField] private CleaningSystem cleaningSystem;
+    [SerializeField] private DungeonLevelConfig levelConfig;
+    [SerializeField] private PlayerMovement playerMovement;
 
     private List<Pile> spawnedPiles = new List<Pile>();
     private bool isLevelCleared;
 
     public int RemainingPiles => spawnedPiles.Count;
-    public event Action LevelCleared;
 
-    private void Start()
+    public int TotalPiles { get; private set; }
+
+    public int CleanedPiles => TotalPiles - RemainingPiles;
+
+    public float CleaningProgress =>
+        TotalPiles > 0
+            ? (float)CleanedPiles / TotalPiles * 100f
+            : 0f;
+    public event Action LevelCleared;
+    public event Action<Pile> PileCleaned;
+
+    public void InitializeEffects(EffectSystem system)
     {
+        cleaningSystem.Initialize(system);
+    }
+
+    public void LoadLevel(DungeonLevelConfig config)
+    {
+        ClearLevel();
+
+        isLevelCleared = false;
+
+        levelConfig = config;
+
+        if (!ValidateLevelConfig())
+        {
+            return;
+        }
+
+        dungeonGridView.Initialize(levelConfig);
+        SpawnPlayer();
         SpawnPiles();
     }
 
     private void SpawnPiles()
     {
-        SpawnPile(pilePrefabs[0], new Vector2Int(2, 2));
-        SpawnPile(pilePrefabs[1], new Vector2Int(6, 3));
-        SpawnPile(pilePrefabs[2], new Vector2Int(7, 7));
+        foreach (PilePlacement placement in levelConfig.PilePlacements)
+        {
+            SpawnPile(placement.Prefab, placement.Position);
+        }
+
+        TotalPiles = spawnedPiles.Count;
     }
 
     private void SpawnPile(Pile prefab, Vector2Int cellPosition)
@@ -56,6 +88,8 @@ public class DungeonLevelController : MonoBehaviour
 
     private void OnCleaningCompleted(Pile pile)
     {
+        PileCleaned?.Invoke(pile);
+
         spawnedPiles.Remove(pile);
 
         dungeonGridView.SetCellOccupied(pile.GridPosition, false);
@@ -67,5 +101,106 @@ public class DungeonLevelController : MonoBehaviour
             isLevelCleared = true;
             LevelCleared?.Invoke();
         }
+    }
+
+    private void SpawnPlayer()
+    {
+        Vector3 spawnPosition =
+            dungeonGridView.CellToWorld(levelConfig.PlayerSpawnPosition);
+
+        playerMovement.transform.position = spawnPosition;
+    }
+
+    private bool ValidateLevelConfig()
+    {
+        if (levelConfig == null)
+        {
+            Debug.LogError("Не назначена конфигурация уровня!");
+            return false;
+        }
+
+        if (levelConfig.Width <= 0 || levelConfig.Height <= 0)
+        {
+            Debug.LogError("Некорректный размер карты!");
+            return false;
+        }
+
+        foreach (Vector2Int cell in levelConfig.BlockedCells)
+        {
+            if (!IsInsideGrid(cell))
+            {
+                Debug.LogError($"Препятствие находится за пределами карты: {cell}");
+                return false;
+            }
+        }
+
+        Vector2Int spawnPosition = levelConfig.PlayerSpawnPosition;
+
+        if (!IsInsideGrid(spawnPosition) ||
+            levelConfig.BlockedCells.Contains(spawnPosition))
+        {
+            Debug.LogError("Некорректная точка появления персонажа!");
+            return false;
+        }
+
+        HashSet<Vector2Int> pilePositions = new HashSet<Vector2Int>();
+
+        foreach (PilePlacement placement in levelConfig.PilePlacements)
+        {
+            if (placement == null || placement.Prefab == null)
+            {
+                Debug.LogError("У кучки не назначен prefab!");
+                return false;
+            }
+
+            Vector2Int position = placement.Position;
+
+            if (!IsInsideGrid(position))
+            {
+                Debug.LogError($"Кучка находится за пределами карты: {position}");
+                return false;
+            }
+
+            if (levelConfig.BlockedCells.Contains(position))
+            {
+                Debug.LogError($"Кучка расположена на препятствии: {position}");
+                return false;
+            }
+
+            if (position == spawnPosition)
+            {
+                Debug.LogError("Кучка расположена в точке появления персонажа!");
+                return false;
+            }
+
+            if (!pilePositions.Add(position))
+            {
+                Debug.LogError($"Несколько кучек расположены в одной клетке: {position}");
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private bool IsInsideGrid(Vector2Int position)
+    {
+        return position.x >= 0 &&
+            position.x < levelConfig.Width &&
+            position.y >= 0 &&
+            position.y < levelConfig.Height;
+    }
+
+    private void ClearLevel()
+    {
+        foreach (Pile pile in spawnedPiles)
+        {
+            if (pile != null)
+            {
+                Destroy(pile.gameObject);
+            }
+        }
+
+        spawnedPiles.Clear();
     }
 }

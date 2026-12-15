@@ -10,6 +10,12 @@ public class CleaningSystem : MonoBehaviour
 
     private Coroutine cleaningCoroutine;
     private Pile currentPile;
+    private EffectSystem effectSystem;
+
+    public void Initialize(EffectSystem system)
+    {
+        effectSystem = system;
+    }
 
     public void StartCleaning(Pile pile)
     {
@@ -40,7 +46,13 @@ public class CleaningSystem : MonoBehaviour
     {
         IsCleaning = true;
 
-        yield return new WaitForSeconds(pile.Config.CleaningDuration);
+        float multiplier = effectSystem != null
+            ? effectSystem.GetCleaningTimeMultiplier()
+            : 1f;
+
+        float duration = pile.Config.CleaningDuration * multiplier;
+
+        yield return new WaitForSeconds(duration);
 
         IsCleaning = false;
         cleaningCoroutine = null;

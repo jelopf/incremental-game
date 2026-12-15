@@ -108,6 +108,7 @@ GameObject:
   - component: {fileID: 7311100451273776147}
   - component: {fileID: 5752890009230162038}
   - component: {fileID: 7842146494603903138}
+  - component: {fileID: 8909623101360578870}
   m_Layer: 5
   m_Name: InventoryItem
   m_TagString: Untagged
@@ -193,3 +194,16 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &8909623101360578870
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 778408651356012722}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de045894c397cd64f8e3bbb0f890be0d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HotbarItemView
+  itemIcon: {fileID: 901461012998217265}
