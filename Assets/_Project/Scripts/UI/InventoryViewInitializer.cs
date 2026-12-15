@@ -3,6 +3,7 @@ using UnityEngine;
 public class InventoryViewInitializer : MonoBehaviour
 {
     [SerializeField] private InventoryView inventoryView;
+    [SerializeField] private HotbarView hotbarView;
 
     private void Start()
     {
@@ -14,6 +15,9 @@ public class InventoryViewInitializer : MonoBehaviour
             return;
         }
 
-        inventoryView.Initialize(gameRoot.Profile.Inventory);
+        Inventory inventory = gameRoot.Profile.Inventory;
+
+        inventoryView.Initialize(inventory);
+        hotbarView.Initialize(inventory);
     }
 }
