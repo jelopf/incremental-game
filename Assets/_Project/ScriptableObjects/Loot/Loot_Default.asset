@@ -14,3 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LootConfig
   SellableItems:
   - {fileID: 11400000, guid: 82c919cbcc229eb438869e3f8e6c9df9, type: 2}
+  - {fileID: 11400000, guid: 90ab15c12d1d4504a9308c31eaef265e, type: 2}
+  - {fileID: 11400000, guid: 79316d712b9416b4d8783600798a0f27, type: 2}
