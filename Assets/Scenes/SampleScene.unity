@@ -492,6 +492,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8ff9fdc71c71279419a118ab3a961df1, type: 2}
   - {fileID: 11400000, guid: fc1b26c40595eb4488a98abf77dd61f7, type: 2}
   lootConfig: {fileID: 11400000, guid: 90f58532186487f4f8627bb105087867, type: 2}
+  pileInteractionController: {fileID: 1030491113}
 --- !u!4 &639916254
 Transform:
   m_ObjectHideFlags: 0
@@ -702,6 +703,7 @@ MonoBehaviour:
   playerMovement: {fileID: 1030491108}
   dungeonGridView: {fileID: 1907186214}
   cleaningSystem: {fileID: 1030491112}
+  dungeonLevelController: {fileID: 1907186215}
 --- !u!1 &1288118302 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 5671863506366454380, guid: 1110cae8fd9655a40a0a6a8ba9c4c312, type: 3}

@@ -9,6 +9,7 @@ public class GameSession : MonoBehaviour
     [SerializeField] private List<DungeonLevelConfig> levelConfigs =
         new List<DungeonLevelConfig>();
     [SerializeField] private LootConfig lootConfig;
+    [SerializeField] private PileInteractionController pileInteractionController;
 
     private EffectSystem effectSystem = new EffectSystem();
 
@@ -78,6 +79,7 @@ public class GameSession : MonoBehaviour
         effectSystem.ClearEffects();
         EffectsCleared?.Invoke();
         dungeonLevelController.InitializeEffects(effectSystem);
+        pileInteractionController.Initialize(effectSystem);
         isRunCompleted = false;
         isCurrencyTransferred = false;
         currentLevelIndex = 0;

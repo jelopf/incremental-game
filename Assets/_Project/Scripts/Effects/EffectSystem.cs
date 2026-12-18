@@ -40,6 +40,19 @@ public class EffectSystem
         activeEffects.Clear();
     }
 
+    public bool HasEffectAction(EffectAction action)
+    {
+        foreach (ActiveEffect effect in activeEffects)
+        {
+            if (effect.Config.Action == action)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public float GetCleaningTimeMultiplier()
     {
         float multiplier = 1f;
