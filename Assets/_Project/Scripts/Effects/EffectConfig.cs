@@ -27,4 +27,7 @@ public class EffectConfig : ScriptableObject
 
     [Header("Параметры уборки")]
     public float CleaningTimeMultiplier = 1f;
+
+    [Header("Параметры валюты")]
+    public int CurrencyAmount;
 }

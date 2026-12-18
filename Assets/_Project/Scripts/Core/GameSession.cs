@@ -260,8 +260,11 @@ public class GameSession : MonoBehaviour
                     break;
                 }
             }
+        }
 
-            Debug.Log($"Добавлено камней: {addedCount} из {config.ItemCount}");
+        if (config.Action == EffectAction.AddRunCurrency)
+        {
+            AddRunCurrency(config.CurrencyAmount);
         }
 
         EffectAdded?.Invoke(effect);

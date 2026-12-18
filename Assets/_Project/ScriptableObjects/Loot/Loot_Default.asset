@@ -20,6 +20,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d5199000803796a4d82049fae2aab497, type: 2}
   - {fileID: 11400000, guid: aa91da5825002f64d97b6028e5115c3c, type: 2}
   - {fileID: 11400000, guid: b8867cea09233c74dbc0bf1931ead94d, type: 2}
+  - {fileID: 11400000, guid: 4528650b5c2b1b4478fb2676045178ec, type: 2}
   DebuffEffects:
   - {fileID: 11400000, guid: 79e11a99bd3a56149a3f66a3e0f5c626, type: 2}
   - {fileID: 11400000, guid: 6f8ed9aed9527d141956ffbed31ee86f, type: 2}
