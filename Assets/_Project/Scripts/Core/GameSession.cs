@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using System;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class GameSession : MonoBehaviour
 {
@@ -28,6 +29,17 @@ public class GameSession : MonoBehaviour
     private int currentLevelIndex;
     private LootSystem lootSystem = new LootSystem();
     private PlayerProfile playerProfile;
+
+    private class CurrencyPenalty
+    {
+        public float LossPercent;
+        public int LevelsRemaining;
+    }
+
+    private List<CurrencyPenalty> activeCurrencyPenalties =
+        new List<CurrencyPenalty>();
+
+    private Coroutine forcedExitCoroutine;
 
     private void OnEnable()
     {
@@ -77,6 +89,7 @@ public class GameSession : MonoBehaviour
 
         CurrentRun = new RunState();
         effectSystem.ClearEffects();
+        activeCurrencyPenalties.Clear();
         EffectsCleared?.Invoke();
         dungeonLevelController.InitializeEffects(effectSystem);
         pileInteractionController.Initialize(effectSystem);
@@ -101,6 +114,16 @@ public class GameSession : MonoBehaviour
     {
         CurrentRun.Statistics.CompletedLevels++;
 
+        for (int i = activeCurrencyPenalties.Count - 1; i >= 0; i--)
+        {
+            activeCurrencyPenalties[i].LevelsRemaining--;
+
+            if (activeCurrencyPenalties[i].LevelsRemaining <= 0)
+            {
+                activeCurrencyPenalties.RemoveAt(i);
+            }
+        }
+
         if (currentLevelIndex < levelConfigs.Count - 1)
         {
             currentLevelIndex++;
@@ -109,6 +132,19 @@ public class GameSession : MonoBehaviour
         else
         {
             CompleteRun();
+        }
+    }
+
+    private void UpdateCurrencyPenalties()
+    {
+        for (int i = activeCurrencyPenalties.Count - 1; i >= 0; i--)
+        {
+            activeCurrencyPenalties[i].LevelsRemaining--;
+
+            if (activeCurrencyPenalties[i].LevelsRemaining <= 0)
+            {
+                activeCurrencyPenalties.RemoveAt(i);
+            }
         }
     }
 
@@ -121,7 +157,11 @@ public class GameSession : MonoBehaviour
 
         isRunCompleted = true;
 
-        RunResult result = new RunResult(CurrentRun);
+        dungeonLevelController.CancelCleaning();
+
+        int currencyPenalty = CalculateCurrencyPenalty();
+
+        RunResult result = new RunResult(CurrentRun, currencyPenalty);
 
         Debug.Log("Все три уровня пройдены! Забег завершён.");
 
@@ -134,6 +174,18 @@ public class GameSession : MonoBehaviour
         );
 
         RunCompleted?.Invoke(result);
+    }
+
+    private IEnumerator ForceExitAfterDelay(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+
+        forcedExitCoroutine = null;
+
+        if (!isRunCompleted)
+        {
+            CompleteRun();
+        }
     }
 
     public void AddRunCurrency(int amount)
@@ -228,6 +280,12 @@ public class GameSession : MonoBehaviour
         if (config == null)
             return;
 
+        if (config.Action == EffectAction.ForceExitDungeon &&
+            effectSystem.HasEffectAction(EffectAction.ForceExitDungeon))
+        {
+            return;
+        }
+
         if (config.Action == EffectAction.RemoveRandomItemWeight &&
             playerProfile.Inventory.Items.Count == 0)
         {
@@ -236,6 +294,13 @@ public class GameSession : MonoBehaviour
         }
 
         ActiveEffect effect = effectSystem.AddEffect(config);
+
+        if (config.Action == EffectAction.ForceExitDungeon)
+        {
+            forcedExitCoroutine = StartCoroutine(
+                ForceExitAfterDelay(config.ExitDelay)
+            );
+        }
 
         if (effect == null)
             return;
@@ -267,8 +332,31 @@ public class GameSession : MonoBehaviour
             AddRunCurrency(config.CurrencyAmount);
         }
 
+        if (config.Action == EffectAction.LoseCurrencyOnExit)
+        {
+            activeCurrencyPenalties.Add(new CurrencyPenalty
+            {
+                LossPercent = config.CurrencyLossPercent,
+                LevelsRemaining = config.DurationLevels
+            });
+        }
+
         EffectAdded?.Invoke(effect);
         Debug.Log($"Получен эффект: {config.EffectName} x{effect.StackCount}");
+    }
+
+    private int CalculateCurrencyPenalty()
+    {
+        int payout = CurrentRun.RunCurrency;
+
+        foreach (CurrencyPenalty penalty in activeCurrencyPenalties)
+        {
+            payout = Mathf.FloorToInt(
+                payout * (1f - penalty.LossPercent)
+            );
+        }
+
+        return CurrentRun.RunCurrency - payout;
     }
 
     public bool TryTransferRunCurrencyToProfile()
@@ -279,7 +367,11 @@ public class GameSession : MonoBehaviour
             return false;
         }
 
-        playerProfile.AddCoins(CurrentRun.RunCurrency);
+        int penalty = CalculateCurrencyPenalty();
+        int payout = CurrentRun.RunCurrency - penalty;
+
+        playerProfile.AddCoins(payout);
+
         CurrentRun.RunCurrency = 0;
         isCurrencyTransferred = true;
 
