@@ -12,25 +12,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5b0f34e547b95c1489efa95b2cdfaa95, type: 3}
   m_Name: Level_01
   m_EditorClassIdentifier: Assembly-CSharp::DungeonLevelConfig
-  Width: 10
-  Height: 10
+  Width: 12
+  Height: 7
   BlockedCells:
-  - {x: 4, y: 0}
-  - {x: 4, y: 1}
-  - {x: 4, y: 2}
-  - {x: 4, y: 3}
-  - {x: 4, y: 4}
+  - {x: 2, y: 0}
+  - {x: 2, y: 1}
+  - {x: 2, y: 2}
+  - {x: 7, y: 2}
+  - {x: 7, y: 3}
+  - {x: 7, y: 4}
+  - {x: 0, y: 5}
+  - {x: 1, y: 5}
+  - {x: 2, y: 5}
+  - {x: 3, y: 5}
   - {x: 4, y: 5}
-  - {x: 4, y: 6}
+  - {x: 8, y: 3}
+  - {x: 9, y: 3}
+  - {x: 10, y: 3}
+  - {x: 11, y: 3}
   PlayerSpawnPosition: {x: 0, y: 0}
   PilePlacements:
   - Prefab: {fileID: 8520121582892697889, guid: 7742520ada2a98545a16dcd55c5ac92a, type: 3}
-    Position: {x: 2, y: 2}
+    Position: {x: 2, y: 6}
   - Prefab: {fileID: 5737606237063854507, guid: 5435c0f8ad4f46646b1548611a5a869a, type: 3}
-    Position: {x: 6, y: 3}
+    Position: {x: 0, y: 3}
   - Prefab: {fileID: 1365967240292759396, guid: a83304e62bf9a6348b92143ab3baf9e6, type: 3}
-    Position: {x: 7, y: 7}
+    Position: {x: 4, y: 2}
   - Prefab: {fileID: 5737606237063854507, guid: 5435c0f8ad4f46646b1548611a5a869a, type: 3}
-    Position: {x: 6, y: 6}
+    Position: {x: 10, y: 5}
   - Prefab: {fileID: 8520121582892697889, guid: 7742520ada2a98545a16dcd55c5ac92a, type: 3}
-    Position: {x: 6, y: 5}
+    Position: {x: 8, y: 1}
