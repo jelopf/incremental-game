@@ -24,3 +24,5 @@ MonoBehaviour:
   DebuffEffects:
   - {fileID: 11400000, guid: 79e11a99bd3a56149a3f66a3e0f5c626, type: 2}
   - {fileID: 11400000, guid: 6f8ed9aed9527d141956ffbed31ee86f, type: 2}
+  - {fileID: 11400000, guid: 90565149fcac873429773b138fba7b40, type: 2}
+  - {fileID: 11400000, guid: 7e23d5fe717ef754685ecb71d29df632, type: 2}

@@ -236,4 +236,9 @@ public class DungeonLevelController : MonoBehaviour
 
         spawnedPiles.Clear();
     }
+
+    public void CancelCleaning()
+    {
+        cleaningSystem.CancelCleaning();
+    }
 }

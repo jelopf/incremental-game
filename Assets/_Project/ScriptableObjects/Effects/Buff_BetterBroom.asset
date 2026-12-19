@@ -24,6 +24,9 @@ MonoBehaviour:
   StackingType: 1
   Action: 3
   Item: {fileID: 0}
-  ItemCount: 1
+  ItemCount: 0
   CleaningTimeMultiplier: 1
   CurrencyAmount: 0
+  CurrencyLossPercent: 0
+  DurationLevels: 0
+  ExitDelay: 0

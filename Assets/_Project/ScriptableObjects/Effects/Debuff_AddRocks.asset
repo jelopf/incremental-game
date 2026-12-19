@@ -22,3 +22,7 @@ MonoBehaviour:
   Item: {fileID: 11400000, guid: b68e4c40ea68cb441afc8ff0036458ff, type: 2}
   ItemCount: 5
   CleaningTimeMultiplier: 1
+  CurrencyAmount: 0
+  CurrencyLossPercent: 0
+  DurationLevels: 0
+  ExitDelay: 0

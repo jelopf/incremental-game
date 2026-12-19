@@ -4,5 +4,7 @@ public enum EffectAction
     RemoveRandomItemWeight,
     AddRocks,
     CleanNearestPile,
-    AddRunCurrency
+    AddRunCurrency,
+    LoseCurrencyOnExit,
+    ForceExitDungeon
 }
