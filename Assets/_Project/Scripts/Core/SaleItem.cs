@@ -6,18 +6,22 @@ public class SaleItem : MonoBehaviour
     [SerializeField] private Button button;
 
     private ItemConfig item;
-    
+    InventoryView inventoryView;
+
+
 
     private void Start()
     {
-        
+        inventoryView = FindFirstObjectByType<InventoryView>();
     }
     private void Update()
     {
-        InventoryView inventoryView = FindFirstObjectByType<InventoryView>();
         int index = inventoryView.SelectedItemIndex;
         if (index != -1)
+        {
+            button.onClick.RemoveAllListeners();
             button.onClick.AddListener(() => SaleSelectedItem(index));
+        }
     }
     private void SaleSelectedItem(int index)
     {
