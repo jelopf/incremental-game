@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class InventoryView : MonoBehaviour
 {
@@ -14,6 +15,8 @@ public class InventoryView : MonoBehaviour
     [Header("Selected Item")]
     [SerializeField] private UnityEngine.UI.Image selectedItemIcon;
     [SerializeField] private TMP_Text selectedItemDescription;
+
+    [SerializeField] private Slider slider;
 
     private Inventory inventory;
 
@@ -54,6 +57,7 @@ public class InventoryView : MonoBehaviour
         RefreshSlots();
         RefreshWeight();
         RefreshSelectedItem();
+        RefreshSliderValues();
     }
 
     private void RefreshSlots()
@@ -101,5 +105,13 @@ public class InventoryView : MonoBehaviour
 
         selectedItemIcon.sprite = item.Icon;
         selectedItemDescription.text = item.Description;
+    }
+
+    private void RefreshSliderValues()
+    {
+        if (this.slider == null)
+            return;
+        slider.maxValue = inventory.MaxWeight;
+        slider.value = inventory.CurrentWeight;
     }
 }

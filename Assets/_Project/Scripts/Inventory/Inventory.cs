@@ -10,6 +10,7 @@ public class Inventory
     public IReadOnlyList<ItemConfig> Items => items;
 
     public float MaxWeight { get; private set; }
+    public float BaseMaxWeight { get; }
 
     public event Action OnInventoryChanged;
 
@@ -30,6 +31,7 @@ public class Inventory
 
     public Inventory(float maxWeight = 10f)
     {
+        BaseMaxWeight = maxWeight;
         MaxWeight = maxWeight;
     }
 
@@ -85,7 +87,11 @@ public class Inventory
         if (maxWeight < 0f)
             return;
 
+        if (Mathf.Approximately(MaxWeight, maxWeight))
+            return;
+
         MaxWeight = maxWeight;
+        OnInventoryChanged?.Invoke();
     }
 
     public bool RemoveWeightFromRandomItem()

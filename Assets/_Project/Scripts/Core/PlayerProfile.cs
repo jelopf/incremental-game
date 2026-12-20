@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 public class PlayerProfile
 {
     public int Coins { get; private set; }
@@ -12,6 +14,9 @@ public class PlayerProfile
         Reputation = 0;
         Inventory = new Inventory();
     }
+
+    private readonly Dictionary<TalentType, int> talentLevels =
+        new Dictionary<TalentType, int>();
 
     public bool TrySpendCoins(int amount)
     {
@@ -36,5 +41,26 @@ public class PlayerProfile
             return;
 
         Reputation += amount;
+    }
+
+    public int GetTalentLevel(TalentType type)
+    {
+        return talentLevels.TryGetValue(type, out int level)
+            ? level
+            : 0;
+    }
+
+    public void SetTalentLevel(TalentType type, int level)
+    {
+        if (level < 0)
+            return;
+
+        if (level == 0)
+        {
+            talentLevels.Remove(type);
+            return;
+        }
+
+        talentLevels[type] = level;
     }
 }

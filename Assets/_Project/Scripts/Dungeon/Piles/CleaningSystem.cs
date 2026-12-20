@@ -9,12 +9,17 @@ public class CleaningSystem : MonoBehaviour
 
     private readonly HashSet<Pile> activePiles = new HashSet<Pile>();
     private EffectSystem effectSystem;
+    private TalentSystem talentSystem;
+    [SerializeField] private PileConfig ordinaryPileConfig;
 
     public bool IsCleaning => activePiles.Count > 0;
 
-    public void Initialize(EffectSystem system)
+    public void Initialize(
+        EffectSystem system,
+        TalentSystem talents)
     {
         effectSystem = system;
+        talentSystem = talents;
     }
 
     public void StartCleaning(Pile pile)
@@ -45,7 +50,21 @@ public class CleaningSystem : MonoBehaviour
             ? effectSystem.GetCleaningTimeMultiplier()
             : 1f;
 
-        float duration = pile.Config.CleaningDuration * multiplier;
+        float talentMultiplier = talentSystem != null &&
+            talentSystem.GetCurrentLevel(TalentType.CleaningTimeReduction) > 0
+                ? 0.5f
+                : 1f;
+
+        float baseDuration = pile.Config.CleaningDuration;
+
+        if (talentSystem != null &&
+            talentSystem.GetCurrentLevel(TalentType.EqualCleaningTime) > 0 &&
+            pile.Type != PileType.Ordinary)
+        {
+            baseDuration = ordinaryPileConfig.CleaningDuration;
+        }
+
+        float duration = baseDuration * multiplier * talentMultiplier;
 
         yield return new WaitForSeconds(duration);
 
