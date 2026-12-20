@@ -224,6 +224,57 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!1 &265029778
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 265029780}
+  - component: {fileID: 265029779}
+  m_Layer: 0
+  m_Name: GameRoot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &265029779
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 265029778}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48fd9d9839e0b1c44947f89ee3e247b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameRoot
+  talentConfigs:
+  - {fileID: 11400000, guid: b0be0f034f97d784e8a3f51041ea31ff, type: 2}
+  - {fileID: 11400000, guid: e2209332d4167ec458d3fd267ddd73a5, type: 2}
+  - {fileID: 11400000, guid: f3e2419b3355e6148ac60be1b915d4a8, type: 2}
+  - {fileID: 11400000, guid: 5653b55b723c51b44a4591ccb880f26e, type: 2}
+  - {fileID: 11400000, guid: ce602d4f6e921284aa1001195606702c, type: 2}
+  - {fileID: 11400000, guid: bbab047e0b13b284eb7eb40891b3368b, type: 2}
+--- !u!4 &265029780
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 265029778}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.18165, y: -0.18224, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &382456579
 GameObject:
   m_ObjectHideFlags: 0
@@ -1199,3 +1250,4 @@ SceneRoots:
   - {fileID: 50207283}
   - {fileID: 1048144526}
   - {fileID: 512814282}
+  - {fileID: 265029780}
