@@ -644,6 +644,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc01f46610b41c945b4bcf03dc3c059a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CleaningSystem
+  ordinaryPileConfig: {fileID: 11400000, guid: d8dbd3bbfb32b0d47b2abd6cf54049e8, type: 2}
 --- !u!114 &1030491113
 MonoBehaviour:
   m_ObjectHideFlags: 0

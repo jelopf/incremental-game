@@ -25,9 +25,11 @@ public class DungeonLevelController : MonoBehaviour
     public event Action LevelCleared;
     public event Action<Pile> PileCleaned;
 
-    public void InitializeEffects(EffectSystem system)
+    public void InitializeSystems(
+        EffectSystem effectSystem,
+        TalentSystem talentSystem)
     {
-        cleaningSystem.Initialize(system);
+        cleaningSystem.Initialize(effectSystem, talentSystem);
     }
 
     public void LoadLevel(DungeonLevelConfig config)

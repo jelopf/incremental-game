@@ -26,4 +26,5 @@ MonoBehaviour:
   BaseCost: 750
   CostIncrease: 0
   MaxLevel: 3
+  ChanceBonusPerLevel: 5
   RequiredTalents: 04000000

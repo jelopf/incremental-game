@@ -29,6 +29,7 @@ public class GameSession : MonoBehaviour
     private int currentLevelIndex;
     private LootSystem lootSystem = new LootSystem();
     private PlayerProfile playerProfile;
+    private TalentSystem talentSystem;
 
     private class CurrencyPenalty
     {
@@ -70,6 +71,7 @@ public class GameSession : MonoBehaviour
         }
 
         playerProfile = gameRoot.Profile;
+        talentSystem = gameRoot.Talents;
 
         StartNewRun();
     }
@@ -91,7 +93,10 @@ public class GameSession : MonoBehaviour
         effectSystem.ClearEffects();
         activeCurrencyPenalties.Clear();
         EffectsCleared?.Invoke();
-        dungeonLevelController.InitializeEffects(effectSystem);
+        dungeonLevelController.InitializeSystems(
+            effectSystem,
+            talentSystem
+        );
         pileInteractionController.Initialize(effectSystem);
         isRunCompleted = false;
         isCurrencyTransferred = false;
@@ -230,7 +235,7 @@ public class GameSession : MonoBehaviour
         if (CurrentRun == null)
             return;
 
-        LootRewardType rewardType = lootSystem.GenerateRewardType();
+        LootRewardType rewardType = lootSystem.GenerateRewardType(talentSystem);
 
         LootGenerated?.Invoke(rewardType);
 

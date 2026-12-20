@@ -12,8 +12,13 @@ public class TalentSystem
         PlayerProfile profile,
         List<TalentConfig> talentConfigs)
     {
-        this.profile = profile;
-        this.talentConfigs = talentConfigs;
+        this.profile = profile ??
+            throw new ArgumentNullException(nameof(profile));
+
+        this.talentConfigs = talentConfigs ??
+            throw new ArgumentNullException(nameof(talentConfigs));
+
+        RefreshPermanentBonuses();
     }
 
     public int GetCurrentLevel(TalentType type)
@@ -69,9 +74,22 @@ public class TalentSystem
 
         profile.SetTalentLevel(type, currentLevel + 1);
 
+        RefreshPermanentBonuses();
+
         TalentPurchased?.Invoke(type);
 
         return true;
+    }
+
+    public void RefreshPermanentBonuses()
+    {
+        int inventoryTalentLevel =
+            profile.GetTalentLevel(TalentType.InventoryWeight);
+
+        float maxWeight =
+            profile.Inventory.BaseMaxWeight + 5f * inventoryTalentLevel;
+
+        profile.Inventory.SetMaxWeight(maxWeight);
     }
 
     public bool IsUnlocked(TalentType type)

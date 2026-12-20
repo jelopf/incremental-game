@@ -24,6 +24,12 @@ public class TalentConfig : ScriptableObject
     [Header("Уровни")]
     [Min(1)] public int MaxLevel = 1;
 
+    [Header("Эффект")]
+    [Min(0)] public int ChanceBonusPerLevel;
+
+    [Header("Разблокируемый предмет")]
+    public ItemConfig UnlockedItem;
+
     [Header("Зависимости")]
     public List<TalentType> RequiredTalents =
         new List<TalentType>();
