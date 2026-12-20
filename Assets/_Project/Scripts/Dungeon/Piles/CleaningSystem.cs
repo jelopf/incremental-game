@@ -1,16 +1,16 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class CleaningSystem : MonoBehaviour
 {
     public event Action<Pile> CleaningCompleted;
 
-    public bool IsCleaning { get; private set; }
-
-    private Coroutine cleaningCoroutine;
-    private Pile currentPile;
+    private readonly HashSet<Pile> activePiles = new HashSet<Pile>();
     private EffectSystem effectSystem;
+
+    public bool IsCleaning => activePiles.Count > 0;
 
     public void Initialize(EffectSystem system)
     {
@@ -19,13 +19,13 @@ public class CleaningSystem : MonoBehaviour
 
     public void StartCleaning(Pile pile)
     {
-        if (IsCleaning || pile == null)
+        if (pile == null || activePiles.Contains(pile))
         {
             return;
         }
 
-        currentPile = pile;
-        cleaningCoroutine = StartCoroutine(CleanPile(pile));
+        activePiles.Add(pile);
+        StartCoroutine(CleanPile(pile));
     }
 
     public void CancelCleaning()
@@ -35,17 +35,12 @@ public class CleaningSystem : MonoBehaviour
             return;
         }
 
-        StopCoroutine(cleaningCoroutine);
-
-        cleaningCoroutine = null;
-        currentPile = null;
-        IsCleaning = false;
+        StopAllCoroutines();
+        activePiles.Clear();
     }
 
     private IEnumerator CleanPile(Pile pile)
     {
-        IsCleaning = true;
-
         float multiplier = effectSystem != null
             ? effectSystem.GetCleaningTimeMultiplier()
             : 1f;
@@ -54,9 +49,7 @@ public class CleaningSystem : MonoBehaviour
 
         yield return new WaitForSeconds(duration);
 
-        IsCleaning = false;
-        cleaningCoroutine = null;
-        currentPile = null;
+        activePiles.Remove(pile);
 
         CleaningCompleted?.Invoke(pile);
     }

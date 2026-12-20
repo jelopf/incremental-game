@@ -15,6 +15,26 @@ public class EffectConfig : ScriptableObject
 
     public EffectType Type;
 
+    [Header("Правило накопления")]
+    public EffectStackingType StackingType;
+
+    [Header("Действие эффекта")]
+    public EffectAction Action;
+
+    [Header("Параметры предметов")]
+    public ItemConfig Item;
+    public int ItemCount;
+
     [Header("Параметры уборки")]
-    public float CleaningTimeMultiplier = 1f;
+    public float CleaningTimeMultiplier;
+
+    [Header("Параметры валюты")]
+    public int CurrencyAmount;
+
+    [Header("Параметры штрафа")]
+    public float CurrencyLossPercent;
+    public int DurationLevels;
+
+    [Header("Параметры принудительного выхода")]
+    public float ExitDelay;
 }

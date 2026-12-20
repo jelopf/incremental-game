@@ -58,6 +58,39 @@ public class DungeonLevelController : MonoBehaviour
         TotalPiles = spawnedPiles.Count;
     }
 
+    public Pile FindNearestNeighborPile(Pile targetPile)
+    {
+        if (targetPile == null)
+            return null;
+
+        Pile nearestPile = null;
+        float shortestDistance = float.MaxValue;
+
+        foreach (Pile pile in spawnedPiles)
+        {
+            if (pile == null || pile == targetPile)
+                continue;
+
+            Vector2Int offset = pile.GridPosition - targetPile.GridPosition;
+
+            if (Mathf.Abs(offset.x) > 1 ||
+                Mathf.Abs(offset.y) > 1)
+            {
+                continue;
+            }
+
+            float distance = offset.sqrMagnitude;
+
+            if (distance < shortestDistance)
+            {
+                shortestDistance = distance;
+                nearestPile = pile;
+            }
+        }
+
+        return nearestPile;
+    }
+
     private void SpawnPile(Pile prefab, Vector2Int cellPosition)
     {
         if (!dungeonGridView.CanPlacePile(cellPosition))
@@ -202,5 +235,10 @@ public class DungeonLevelController : MonoBehaviour
         }
 
         spawnedPiles.Clear();
+    }
+
+    public void CancelCleaning()
+    {
+        cleaningSystem.CancelCleaning();
     }
 }
