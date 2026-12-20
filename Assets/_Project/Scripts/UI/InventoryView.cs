@@ -21,6 +21,7 @@ public class InventoryView : MonoBehaviour
     private Inventory inventory;
 
     private int selectedItemIndex = -1;
+    public int SelectedItemIndex { get { return selectedItemIndex; } }
 
     public void Initialize(Inventory inventory)
     {
