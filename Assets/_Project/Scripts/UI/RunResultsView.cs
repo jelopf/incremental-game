@@ -34,7 +34,9 @@ public class RunResultsView : MonoBehaviour
     private void ShowResults(RunResult result)
     {
         completedLevelsText.text = result.CompletedLevels.ToString();
-        earnedCurrencyText.text = result.EarnedCurrency.ToString();
+        earnedCurrencyText.text = result.CurrencyPenalty > 0
+            ? $"{result.EarnedCurrency} (-{result.CurrencyPenalty})"
+            : result.EarnedCurrency.ToString();
         elapsedTimeText.text = TimeSpan
             .FromSeconds(result.ElapsedTime)
             .ToString(@"hh\:mm\:ss");

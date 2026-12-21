@@ -5,9 +5,16 @@ public class PileInteractionController : MonoBehaviour
     [SerializeField] private PlayerMovement playerMovement;
     [SerializeField] private DungeonGridView dungeonGridView;
     [SerializeField] private CleaningSystem cleaningSystem;
+    [SerializeField] private DungeonLevelController dungeonLevelController;
 
     private Pile currentPile;
+    private EffectSystem effectSystem;
     public bool IsCleaning => cleaningSystem.IsCleaning;
+
+    public void Initialize(EffectSystem system)
+    {
+        effectSystem = system;
+    }
 
     private void OnEnable()
     {
@@ -43,6 +50,20 @@ public class PileInteractionController : MonoBehaviour
         if (currentPile == null)
         {
             return;
+        }
+
+        if (effectSystem != null &&
+            effectSystem.HasEffectAction(EffectAction.CleanNearestPile))
+        {
+            Pile neighborPile =
+                dungeonLevelController.FindNearestNeighborPile(currentPile);
+
+            if (neighborPile != null)
+            {
+                cleaningSystem.StartCleaning(currentPile);
+                cleaningSystem.StartCleaning(neighborPile);
+                return;
+            }
         }
 
         cleaningSystem.StartCleaning(currentPile);

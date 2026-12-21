@@ -16,3 +16,13 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 82c919cbcc229eb438869e3f8e6c9df9, type: 2}
   - {fileID: 11400000, guid: 90ab15c12d1d4504a9308c31eaef265e, type: 2}
   - {fileID: 11400000, guid: 79316d712b9416b4d8783600798a0f27, type: 2}
+  BuffEffects:
+  - {fileID: 11400000, guid: d5199000803796a4d82049fae2aab497, type: 2}
+  - {fileID: 11400000, guid: aa91da5825002f64d97b6028e5115c3c, type: 2}
+  - {fileID: 11400000, guid: b8867cea09233c74dbc0bf1931ead94d, type: 2}
+  - {fileID: 11400000, guid: 4528650b5c2b1b4478fb2676045178ec, type: 2}
+  DebuffEffects:
+  - {fileID: 11400000, guid: 79e11a99bd3a56149a3f66a3e0f5c626, type: 2}
+  - {fileID: 11400000, guid: 6f8ed9aed9527d141956ffbed31ee86f, type: 2}
+  - {fileID: 11400000, guid: 90565149fcac873429773b138fba7b40, type: 2}
+  - {fileID: 11400000, guid: 7e23d5fe717ef754685ecb71d29df632, type: 2}

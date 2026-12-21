@@ -19,6 +19,11 @@ public class EffectSystem
         {
             if (effect.Config == config)
             {
+                if (config.StackingType == EffectStackingType.Unique)
+                {
+                    return effect;
+                }
+
                 effect.AddStack();
                 return effect;
             }
@@ -33,6 +38,19 @@ public class EffectSystem
     public void ClearEffects()
     {
         activeEffects.Clear();
+    }
+
+    public bool HasEffectAction(EffectAction action)
+    {
+        foreach (ActiveEffect effect in activeEffects)
+        {
+            if (effect.Config.Action == action)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public float GetCleaningTimeMultiplier()

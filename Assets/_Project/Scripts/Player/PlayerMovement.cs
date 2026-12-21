@@ -6,6 +6,7 @@ public class PlayerMovement : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private DungeonGridView dungeonGridView;
+    [SerializeField] private PlayerSpriteController spriteController;
 
     private List<Vector3> path;
     private int currentWaypoint;
@@ -29,6 +30,9 @@ public class PlayerMovement : MonoBehaviour
         {
             return;
         }
+
+        Vector2 direction = path[currentWaypoint] - transform.position;
+        spriteController.UpdateDirection(direction);
 
         transform.position = Vector3.MoveTowards(
             transform.position,

@@ -25,10 +25,10 @@ public class LevelInfoView : MonoBehaviour
         }
 
         cleanedCountText.text =
-            $"{levelController.CleanedPiles}/{levelController.TotalPiles}";
+            $"Кучек очищено в этой комнате: {levelController.CleanedPiles}/{levelController.TotalPiles}";
 
         cleaningProgressText.text =
-            $"{Mathf.FloorToInt(levelController.CleaningProgress)}%";
+            $"Прогресс очистки: {Mathf.FloorToInt(levelController.CleaningProgress)}%";
     }
 
     private void UpdatePlayingTime()
@@ -42,6 +42,7 @@ public class LevelInfoView : MonoBehaviour
             gameSession.CurrentRun.ElapsedTime
         );
 
-        playingTimeText.text = time.ToString(@"hh\:mm\:ss");
+        playingTimeText.text =
+            $"Время прохождения: {time:hh\\:mm\\:ss}";
     }
 }
