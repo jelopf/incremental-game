@@ -162,6 +162,12 @@ public class GameSession : MonoBehaviour
 
         isRunCompleted = true;
 
+        if (forcedExitCoroutine != null)
+        {
+            StopCoroutine(forcedExitCoroutine);
+            forcedExitCoroutine = null;
+        }
+
         dungeonLevelController.CancelCleaning();
 
         int currencyPenalty = CalculateCurrencyPenalty();
@@ -179,6 +185,16 @@ public class GameSession : MonoBehaviour
         );
 
         RunCompleted?.Invoke(result);
+    }
+
+    public void ExitRun()
+    {
+        if (isRunCompleted || CurrentRun == null)
+            return;
+
+        Debug.Log("Игрок завершил забег досрочно.");
+
+        CompleteRun();
     }
 
     private IEnumerator ForceExitAfterDelay(float delay)
