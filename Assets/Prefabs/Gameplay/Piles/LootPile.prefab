@@ -9,6 +9,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1173772243521264699, guid: 7742520ada2a98545a16dcd55c5ac92a, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 7e6a95c371a4d464d84b532d3aab5273, type: 3}
+    - target: {fileID: 1173772243521264699, guid: 7742520ada2a98545a16dcd55c5ac92a, type: 3}
       propertyPath: m_Color.b
       value: 0
       objectReference: {fileID: 0}
@@ -63,6 +67,14 @@ PrefabInstance:
     - target: {fileID: 7288933101941114173, guid: 7742520ada2a98545a16dcd55c5ac92a, type: 3}
       propertyPath: m_Name
       value: LootPile
+      objectReference: {fileID: 0}
+    - target: {fileID: 7485714232459901997, guid: 7742520ada2a98545a16dcd55c5ac92a, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 0.48
+      objectReference: {fileID: 0}
+    - target: {fileID: 7485714232459901997, guid: 7742520ada2a98545a16dcd55c5ac92a, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 8520121582892697889, guid: 7742520ada2a98545a16dcd55c5ac92a, type: 3}
       propertyPath: config

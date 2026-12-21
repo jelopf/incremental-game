@@ -4,6 +4,7 @@ using UnityEngine;
 public class DungeonGridView : MonoBehaviour
 {
     [SerializeField] private GameObject cellPrefab;
+    [SerializeField] private Sprite blockedCellSprite;
 
     private DungeonGrid grid;
     private Pathfinding pathfinding;
@@ -62,7 +63,8 @@ public class DungeonGridView : MonoBehaviour
 
                 if (!cell.IsWalkable)
                 {
-                    spriteRenderer.color = Color.black;
+                    spriteRenderer.sprite = blockedCellSprite;
+                    spriteRenderer.color = Color.white;
                 }
             }
         }
