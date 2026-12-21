@@ -20,36 +20,37 @@ public class NavigationPanel : MonoBehaviour
         inactiveScreen.SetActive(false);
         inactiveScreen1.SetActive(false);
 
-        activeButton.onClick.AddListener(ActiveScreen);
-        inactiveButton.onClick.AddListener(InactiveScreen);
-        inactiveButton1.onClick.AddListener(InactiveScreen1);
+        activeButton.onClick.AddListener(ShowActiveScreen);
+        inactiveButton.onClick.AddListener(ShowInactiveScreen);
+        inactiveButton1.onClick.AddListener(ShowInactiveScreen1);
     }
 
-    private void InactiveScreen1()
+    private void ShowScreen(GameObject screen)
     {
-        inactiveScreen1.SetActive(!inactiveScreen1.activeSelf);
-        activeScreen.SetActive(false);
-        inactiveScreen.SetActive(false);
-    }
-
-    private void InactiveScreen()
-    {
-        inactiveScreen.SetActive(!inactiveScreen.activeSelf);
-        activeScreen.SetActive(false);
-        inactiveScreen1.SetActive(false);
-    }
-
-    private void ActiveScreen()
-    {
-        activeScreen.SetActive(!activeScreen.activeSelf);
-        inactiveScreen.SetActive(false);
-        inactiveScreen1.SetActive(false);
+        activeScreen.SetActive(screen == activeScreen);
+        inactiveScreen.SetActive(screen == inactiveScreen);
+        inactiveScreen1.SetActive(screen == inactiveScreen1);
     }
 
     private void OnDestroy()
     {
-        activeButton.onClick.RemoveListener(ActiveScreen);
-        inactiveButton.onClick.RemoveListener(InactiveScreen);
-        inactiveButton1.onClick.RemoveListener(InactiveScreen1);
+        activeButton.onClick.RemoveListener(ShowActiveScreen);
+        inactiveButton.onClick.RemoveListener(ShowInactiveScreen);
+        inactiveButton1.onClick.RemoveListener(ShowInactiveScreen1);
+    }
+
+    private void ShowActiveScreen()
+    {
+        ShowScreen(activeScreen);
+    }
+
+    private void ShowInactiveScreen()
+    {
+        ShowScreen(inactiveScreen);
+    }
+
+    private void ShowInactiveScreen1()
+    {
+        ShowScreen(inactiveScreen1);
     }
 }

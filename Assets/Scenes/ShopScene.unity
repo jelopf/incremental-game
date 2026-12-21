@@ -8948,6 +8948,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   button: {fileID: 1368942201}
+  inventoryView: {fileID: 774221857}
 --- !u!1001 &3985837340303254242
 PrefabInstance:
   m_ObjectHideFlags: 0
