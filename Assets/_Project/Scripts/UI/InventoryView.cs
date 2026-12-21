@@ -50,9 +50,9 @@ public class InventoryView : MonoBehaviour
         }
     }
 
-    public void Refresh()
+    private void Refresh()
     {
-        if (inventory == null)
+        if (inventory == null || slotsParent == null)
             return;
 
         RefreshSlots();
@@ -63,17 +63,16 @@ public class InventoryView : MonoBehaviour
 
     private void RefreshSlots()
     {
-        foreach (Transform child in slotsParent)
-        {
-            Destroy(child.gameObject);
-        }
+        if (slotsParent == null)
+            return;
+
+        for (int i = slotsParent.childCount - 1; i >= 0; i--)
+            Destroy(slotsParent.GetChild(i).gameObject);
 
         for (int i = 0; i < inventory.Items.Count; i++)
         {
             int index = i;
-
             InventoryItemSlotView slot = Instantiate(slotPrefab, slotsParent);
-
             slot.Initialize(inventory.Items[i], _ => SelectItem(index));
         }
     }
