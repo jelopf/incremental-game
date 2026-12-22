@@ -15,7 +15,7 @@ MonoBehaviour:
   EffectName: "\u041A\u0430\u043C\u0435\u043D\u043D\u044B\u0439 \u0433\u0440\u0443\u0437"
   Description: "\u0414\u043E\u0431\u0430\u0432\u043B\u044F\u0435\u0442 5 \u043A\u0430\u043C\u043D\u0435\u0439
     \u0432 \u0438\u043D\u0432\u0435\u043D\u0442\u0430\u0440\u044C."
-  Icon: {fileID: 10917, guid: 0000000000000000f000000000000000, type: 0}
+  Icon: {fileID: 21300000, guid: be987ebe7517bb24d83d910e393a108e, type: 3}
   Type: 1
   StackingType: 0
   Action: 2
