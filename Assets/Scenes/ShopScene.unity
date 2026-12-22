@@ -388,7 +388,6 @@ GameObject:
   - component: {fileID: 76369661}
   - component: {fileID: 76369663}
   - component: {fileID: 76369662}
-  - component: {fileID: 76369664}
   m_Layer: 0
   m_Name: Icon
   m_TagString: Untagged
@@ -443,36 +442,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 76369660}
   m_CullTransparentMesh: 1
---- !u!114 &76369664
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 76369660}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 1dc2766dce0301946af69b0fd71f017c, type: 3}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &90782947
 GameObject:
   m_ObjectHideFlags: 0
@@ -1034,7 +1003,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: d5416fc1115553d4ab59f38e3afd17b9, type: 3}
+  m_Sprite: {fileID: 0}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1063,7 +1032,6 @@ GameObject:
   - component: {fileID: 245907993}
   - component: {fileID: 245907995}
   - component: {fileID: 245907994}
-  - component: {fileID: 245907996}
   m_Layer: 0
   m_Name: Icon
   m_TagString: Untagged
@@ -1118,141 +1086,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 245907992}
   m_CullTransparentMesh: 1
---- !u!114 &245907996
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 245907992}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 1dc2766dce0301946af69b0fd71f017c, type: 3}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!1 &347897336 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2973086856443250929, guid: 92149d2e200b8624e8857feb09c059d9, type: 3}
-  m_PrefabInstance: {fileID: 3353714174952503361}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &347897337 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2388668149575493227, guid: 92149d2e200b8624e8857feb09c059d9, type: 3}
-  m_PrefabInstance: {fileID: 3353714174952503361}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &347897338 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1127652714358759, guid: 92149d2e200b8624e8857feb09c059d9, type: 3}
-  m_PrefabInstance: {fileID: 3353714174952503361}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &347897339
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 347897336}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 1dc2766dce0301946af69b0fd71f017c, type: 3}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!114 &347897340
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 347897337}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 13a3000b385ca7d47958d607ecbddaeb, type: 3}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!114 &347897341
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 347897338}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: a75f5cd4c1487c245b7225afdaf343f4, type: 3}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &417197241
 GameObject:
   m_ObjectHideFlags: 0
@@ -3575,7 +3408,6 @@ GameObject:
   - component: {fileID: 1324542799}
   - component: {fileID: 1324542801}
   - component: {fileID: 1324542800}
-  - component: {fileID: 1324542802}
   m_Layer: 0
   m_Name: Icon
   m_TagString: Untagged
@@ -3630,36 +3462,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1324542798}
   m_CullTransparentMesh: 1
---- !u!114 &1324542802
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1324542798}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: a75f5cd4c1487c245b7225afdaf343f4, type: 3}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &1344297297
 GameObject:
   m_ObjectHideFlags: 0
@@ -3671,7 +3473,6 @@ GameObject:
   - component: {fileID: 1344297298}
   - component: {fileID: 1344297300}
   - component: {fileID: 1344297299}
-  - component: {fileID: 1344297301}
   m_Layer: 0
   m_Name: Icon
   m_TagString: Untagged
@@ -3726,36 +3527,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1344297297}
   m_CullTransparentMesh: 1
---- !u!114 &1344297301
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1344297297}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 13a3000b385ca7d47958d607ecbddaeb, type: 3}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &1368942196
 GameObject:
   m_ObjectHideFlags: 0
@@ -3909,7 +3680,6 @@ GameObject:
   - component: {fileID: 1412235140}
   - component: {fileID: 1412235142}
   - component: {fileID: 1412235141}
-  - component: {fileID: 1412235143}
   m_Layer: 0
   m_Name: Icon
   m_TagString: Untagged
@@ -3964,36 +3734,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1412235139}
   m_CullTransparentMesh: 1
---- !u!114 &1412235143
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1412235139}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: a75f5cd4c1487c245b7225afdaf343f4, type: 3}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &1483537527
 GameObject:
   m_ObjectHideFlags: 0
@@ -4456,7 +4196,6 @@ GameObject:
   - component: {fileID: 1861502497}
   - component: {fileID: 1861502499}
   - component: {fileID: 1861502498}
-  - component: {fileID: 1861502500}
   m_Layer: 0
   m_Name: Icon
   m_TagString: Untagged
@@ -4511,36 +4250,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1861502496}
   m_CullTransparentMesh: 1
---- !u!114 &1861502500
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1861502496}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 13a3000b385ca7d47958d607ecbddaeb, type: 3}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &1882199280
 GameObject:
   m_ObjectHideFlags: 0
@@ -7846,7 +7555,7 @@ PrefabInstance:
     - target: {fileID: 8835600481305942026, guid: ff3b450fd9aa95d4d85c26e5e89b2a6d, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 2f6c81e466c3bea4a88c415a2d354203, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 8903875050320227832, guid: ff3b450fd9aa95d4d85c26e5e89b2a6d, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -8567,7 +8276,7 @@ PrefabInstance:
     - target: {fileID: 3068107208143726880, guid: 92149d2e200b8624e8857feb09c059d9, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 687ebc8613994a040a6cc717f901cf3b, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 3232873161118271018, guid: 92149d2e200b8624e8857feb09c059d9, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -8867,7 +8576,7 @@ PrefabInstance:
     - target: {fileID: 4556215953127713406, guid: 92149d2e200b8624e8857feb09c059d9, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 21300000, guid: 2f6c81e466c3bea4a88c415a2d354203, type: 3}
+      objectReference: {fileID: 0}
     - target: {fileID: 4792130319515863849, guid: 92149d2e200b8624e8857feb09c059d9, type: 3}
       propertyPath: m_AnchorMax.y
       value: 1
@@ -9507,21 +9216,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7563119035460524742, guid: 92149d2e200b8624e8857feb09c059d9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 723257846}
-    - targetCorrespondingSourceObject: {fileID: 1127652714358759, guid: 92149d2e200b8624e8857feb09c059d9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 347897341}
     - targetCorrespondingSourceObject: {fileID: 8070662525817965224, guid: 92149d2e200b8624e8857feb09c059d9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 723257845}
-    - targetCorrespondingSourceObject: {fileID: 2388668149575493227, guid: 92149d2e200b8624e8857feb09c059d9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 347897340}
     - targetCorrespondingSourceObject: {fileID: 4734162368731837904, guid: 92149d2e200b8624e8857feb09c059d9, type: 3}
       insertIndex: -1
       addedObject: {fileID: 723257844}
-    - targetCorrespondingSourceObject: {fileID: 2973086856443250929, guid: 92149d2e200b8624e8857feb09c059d9, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 347897339}
   m_SourcePrefab: {fileID: 100100000, guid: 92149d2e200b8624e8857feb09c059d9, type: 3}
 --- !u!114 &3353714174952503362 stripped
 MonoBehaviour:
