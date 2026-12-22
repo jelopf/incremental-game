@@ -26,4 +26,4 @@ MonoBehaviour:
   CurrencyAmount: 0
   CurrencyLossPercent: 0
   DurationLevels: 0
-  ExitDelay: 5
+  ExitDelay: 30

@@ -4,6 +4,11 @@ using UnityEngine;
 public class DungeonGridView : MonoBehaviour
 {
     [SerializeField] private GameObject cellPrefab;
+    [SerializeField] private Sprite defaultCellSprite;
+    [SerializeField] private Sprite alternateCellSprite;
+
+    [Range(0f, 1f)]
+    [SerializeField] private float alternateChance = 0.1f;
     [SerializeField] private Sprite blockedCellSprite;
 
     private DungeonGrid grid;
@@ -55,11 +60,22 @@ public class DungeonGridView : MonoBehaviour
 
                 spawnedCellObjects.Add(cellObject);
 
-                cellObject.transform.localScale =
-                    new Vector3(0.9f, 0.9f, 1f);
+                cellObject.transform.localScale = new Vector3(
+                    100f / 88f,
+                    100f / 88f,
+                    1f
+                );
 
                 SpriteRenderer spriteRenderer =
                     cellObject.GetComponent<SpriteRenderer>();
+
+                if (cell.IsWalkable)
+                {
+                    spriteRenderer.sprite =
+                        Random.value < alternateChance
+                            ? alternateCellSprite
+                            : defaultCellSprite;
+                }
 
                 if (!cell.IsWalkable)
                 {
