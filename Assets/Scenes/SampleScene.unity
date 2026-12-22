@@ -1655,6 +1655,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DungeonGridView
   cellPrefab: {fileID: 4522924049868005630, guid: f681241cb53b3074a9c629a8cff20f19, type: 3}
+  defaultCellSprite: {fileID: 21300000, guid: 8bb75bb52dc7b61409cabcd7d9aa6c2f, type: 3}
+  alternateCellSprite: {fileID: 2633630176108314392, guid: bc8fa1f143b873c44a7af25a1ea42c61, type: 3}
+  alternateChance: 0.05
   blockedCellSprite: {fileID: 21300000, guid: c162f7b4e88c66048aa8976be3a7ed51, type: 3}
 --- !u!114 &1907186215
 MonoBehaviour:
