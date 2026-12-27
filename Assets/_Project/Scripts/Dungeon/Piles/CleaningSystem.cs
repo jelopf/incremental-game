@@ -10,6 +10,7 @@ public class CleaningSystem : MonoBehaviour
     private readonly HashSet<Pile> activePiles = new HashSet<Pile>();
     private EffectSystem effectSystem;
     private TalentSystem talentSystem;
+
     [SerializeField] private PileConfig ordinaryPileConfig;
 
     public bool IsCleaning => activePiles.Count > 0;
@@ -30,6 +31,8 @@ public class CleaningSystem : MonoBehaviour
         }
 
         activePiles.Add(pile);
+        pile.NotifyCleaningStarted();
+
         StartCoroutine(CleanPile(pile));
     }
 
@@ -41,6 +44,15 @@ public class CleaningSystem : MonoBehaviour
         }
 
         StopAllCoroutines();
+
+        foreach (Pile pile in activePiles)
+        {
+            if (pile != null)
+            {
+                pile.NotifyCleaningStopped();
+            }
+        }
+
         activePiles.Clear();
     }
 
@@ -66,7 +78,20 @@ public class CleaningSystem : MonoBehaviour
 
         float duration = baseDuration * multiplier * talentMultiplier;
 
-        yield return new WaitForSeconds(duration);
+        float elapsedTime = 0f;
+
+        while (elapsedTime < duration)
+        {
+            elapsedTime += Time.deltaTime;
+
+            float progress = Mathf.Clamp01(elapsedTime / duration);
+            pile.NotifyCleaningProgress(progress);
+
+            yield return null;
+        }
+
+        pile.NotifyCleaningProgress(1f);
+        pile.NotifyCleaningStopped();
 
         activePiles.Remove(pile);
 
